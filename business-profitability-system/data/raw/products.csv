@@ -1,0 +1,51 @@
+product_id,product_name,category,unit_price,unit_cost
+P001,Bluetooth Speaker,Electronics,7080.0,5337.53
+P002,Wireless Mouse,Electronics,7800.0,6081.95
+P003,Power Bank,Electronics,1300.0,1049.83
+P004,Earbuds,Electronics,6970.0,5496.59
+P005,Keyboard,Electronics,1590.0,1200.51
+P006,Smart Watch,Electronics,3650.0,2929.77
+P007,Webcam,Electronics,5970.0,4729.89
+P008,USB Hub,Electronics,4270.0,3128.73
+P009,LED Monitor,Electronics,5210.0,3732.35
+P010,Router,Electronics,7530.0,5821.94
+P011,Mixer Grinder,Home & Kitchen,3470.0,2239.72
+P012,Pressure Cooker,Home & Kitchen,4380.0,3062.99
+P013,Water Bottle,Home & Kitchen,3560.0,2240.89
+P014,Dinner Set,Home & Kitchen,2230.0,1370.07
+P015,Electric Kettle,Home & Kitchen,910.0,617.26
+P016,Non-stick Pan,Home & Kitchen,3420.0,2417.09
+P017,Storage Box,Home & Kitchen,1630.0,1054.68
+P018,Table Fan,Home & Kitchen,2250.0,1415.13
+P019,Iron,Home & Kitchen,800.0,526.06
+P020,Induction Cooktop,Home & Kitchen,1210.0,819.15
+P021,Cotton T-Shirt,Apparel,1180.0,688.26
+P022,Denim Jeans,Apparel,1800.0,956.23
+P023,Kurta,Apparel,2110.0,1224.81
+P024,Hoodie,Apparel,1060.0,560.56
+P025,Formal Shirt,Apparel,1750.0,899.46
+P026,Track Pants,Apparel,620.0,310.46
+P027,Saree,Apparel,2000.0,1132.97
+P028,Jacket,Apparel,1810.0,1046.31
+P029,Socks Pack,Apparel,1230.0,684.96
+P030,Cap,Apparel,480.0,245.5
+P031,Basmati Rice 5kg,Grocery,860.0,702.71
+P032,Sunflower Oil 5L,Grocery,760.0,643.34
+P033,Atta 10kg,Grocery,830.0,685.05
+P034,Toor Dal 2kg,Grocery,750.0,600.3
+P035,Tea 1kg,Grocery,210.0,170.87
+P036,Coffee 500g,Grocery,400.0,324.34
+P037,Dry Fruit Box,Grocery,1050.0,833.06
+P038,Honey 500g,Grocery,240.0,191.55
+P039,Ghee 1L,Grocery,480.0,401.37
+P040,Spice Kit,Grocery,750.0,636.29
+P041,Notebook Pack,Stationery,1020.0,602.45
+P042,Gel Pen Set,Stationery,1240.0,702.7
+P043,Desk Organiser,Stationery,110.0,61.49
+P044,Art Kit,Stationery,1110.0,661.77
+P045,Backpack,Stationery,310.0,186.03
+P046,Calculator,Stationery,300.0,185.89
+P047,Whiteboard,Stationery,710.0,417.55
+P048,File Folder Set,Stationery,510.0,312.64
+P049,Sticky Notes,Stationery,590.0,329.67
+P050,Stapler,Stationery,250.0,161.55
