@@ -18,8 +18,7 @@ def query(name: str, *args):
 
 
 def _reset() -> None:
-    for key in FILTER_KEYS:
-        st.session_state.pop(key, None)
+    st.session_state["_reset_filters"] = True
 
 
 def sidebar_filters() -> Filters | None:
@@ -36,6 +35,11 @@ def sidebar_filters() -> Filters | None:
         st.session_state["data_span"] = (first, last)
         st.session_state.pop("f_dates", None)
     st.session_state.setdefault("f_dates", (first, last))
+
+    if st.session_state.pop("_reset_filters", False):
+        st.session_state["f_dates"] = (first, last)
+        st.session_state["f_branches"] = []
+        st.session_state["f_products"] = []
 
     with st.sidebar:
         st.markdown("#### Filters")
