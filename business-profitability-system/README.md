@@ -1,10 +1,18 @@
-# Business Profitability & Cash Flow Intelligence System
+# ProfitLens — Business Profitability & Cash Flow Intelligence System
 
-An end-to-end data pipeline and BI dashboard for a fictional multi-branch retail company.
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-3.0-150458?style=flat-square&logo=pandas&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.69-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-7.3-3F4F75?style=flat-square&logo=plotly&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker%20Compose-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Tests](https://img.shields.io/badge/pytest-Included-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+
+An end-to-end data pipeline and **ProfitLens** BI dashboard for a fictional multi-branch retail company.
 CSV files are validated and cleaned with Pandas, upserted into PostgreSQL, and analysed in
-a Streamlit app with Plotly charts. All data is synthetic.
+a Streamlit app with interactive Plotly charts (supporting Light & Dark modes). All data is synthetic.
 
-**Stack:** Python, Pandas, NumPy, PostgreSQL, SQL, Streamlit, Plotly, Docker Compose.
+**Stack:** Python, Pandas, NumPy, PostgreSQL, SQL, Streamlit, Plotly, Docker Compose, pytest.
 
 ## Architecture
 
@@ -13,7 +21,7 @@ flowchart LR
     CSV[(Raw CSVs)] --> ETL[Extract, validate,<br/>transform, load]
     ETL --> DB[(PostgreSQL)]
     ETL --> REJ[(Rejected rows)]
-    DB --> APP[Streamlit:<br/>Analytics and Monitoring]
+    DB --> APP[ProfitLens Streamlit App:<br/>Analytics & Monitoring]
     APP -->|Run button| ETL
 ```
 
@@ -22,9 +30,33 @@ More detail: [architecture](docs/architecture.md), [database schema](docs/databa
 ## Features
 
 - Repeatable, incremental loading with no duplicate records
-- Rejected rows stored with the reason; run history with counts and duration
-- Profitability, cash flow and inventory analysis with date, branch and product filters
-- Unit, validation and database tests
+- Rejected rows stored with the reason; live run history with counts, charts, and duration
+- Profitability, cash flow, and inventory analysis with date, branch, and product filters
+- Modern **ProfitLens** UI with Light & Dark themes, executive KPI cards, insight highlights, and branded SVG assets
+- Unit, validation, and database tests (`pytest`)
+
+## Benchmark Run (Synthetic Data)
+
+From a local run against 5 branches, 50 products, and 1,500 customers:
+
+| Run | Records Extracted | Valid Inserted | Invalid Rejected | Duplicates Removed | Duration |
+|---|---:|---:|---:|---:|---:|
+| **Run 1 (initial load)** | 57,155 | 56,690 | 192 | 273 | 6.42s |
+| **Run 2 (idempotent re-run)** | 57,155 | 0 | 192 | 273 | 3.55s |
+
+## Screenshots
+
+Save screenshots inside [`docs/screenshots/`](docs/screenshots/) using the filenames below, then uncomment the gallery block:
+
+<!--
+| Executive Overview (Light) | Executive Overview (Dark) |
+|---|---|
+| ![Executive Overview Light](docs/screenshots/overview-light.png) | ![Executive Overview Dark](docs/screenshots/overview-dark.png) |
+
+| Profitability Matrix | Pipeline Monitoring |
+|---|---|
+| ![Profitability Matrix](docs/screenshots/profitability.png) | ![Pipeline Monitoring](docs/screenshots/monitoring.png) |
+-->
 
 ## Run on Windows (Docker Desktop)
 
@@ -117,9 +149,9 @@ blank values, unknown IDs, bad dates, and negative or non-numeric values.
 ## Project structure
 
 ```text
-├── dashboard/          Streamlit app (views, components)
+├── dashboard/          ProfitLens Streamlit app (assets, components, views)
 ├── data/               raw, processed, rejected, incremental
-├── docs/               architecture and schema
+├── docs/               architecture, schema, screenshots
 ├── scripts/            data generator and pipeline CLI
 ├── sql/                analysis queries
 ├── src/bpcis/          config, db, etl, analytics, business
