@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="36" viewBox="0 0 184 36">
+  <defs>
+    <linearGradient id="plGradDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="36" height="36" rx="10" fill="url(#plGradDark)"/>
+  <rect x="8" y="19" width="4.5" height="9" rx="2" fill="#FFFFFF" fill-opacity="0.88"/>
+  <rect x="15.75" y="13.5" width="4.5" height="14.5" rx="2" fill="#FFFFFF" fill-opacity="0.94"/>
+  <rect x="23.5" y="8" width="4.5" height="20" rx="2" fill="#FFFFFF"/>
+  <path d="M9.5 14.5 L17.5 10.5 L25.5 6" stroke="#E0F2FE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9"/>
+  <text x="46" y="23.5" font-family="Inter, Segoe UI, -apple-system, sans-serif" font-size="19" font-weight="800" letter-spacing="-0.4" fill="#F8FAFC">Profit<tspan fill="#818CF8">Lens</tspan></text>
+</svg>

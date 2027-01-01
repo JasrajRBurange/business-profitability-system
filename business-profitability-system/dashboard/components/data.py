@@ -44,11 +44,26 @@ def sidebar_filters() -> Filters | None:
     with st.sidebar:
         st.markdown("#### Filters")
         picked = st.date_input("Date range", min_value=first, max_value=last, key="f_dates", format="DD/MM/YYYY")
-        chosen_branches = st.multiselect("Branches", list(branches), format_func=branches.get,
-                                         key="f_branches", placeholder="All branches")
-        chosen_products = st.multiselect("Products", list(products), format_func=products.get,
-                                         key="f_products", placeholder="All products")
-        st.button("Reset filters", on_click=_reset, width="stretch")
+        chosen_branches = st.multiselect(
+            "Branches",
+            list(branches),
+            format_func=branches.get,
+            key="f_branches",
+            placeholder="All branches",
+        )
+        chosen_products = st.multiselect(
+            "Products",
+            list(products),
+            format_func=products.get,
+            key="f_products",
+            placeholder="All products",
+        )
+        active = int(bool(chosen_branches)) + int(bool(chosen_products))
+        if len(picked) == 2 and (picked[0] != first or picked[1] != last):
+            active += 1
+        if active:
+            st.caption(f"{active} filter{'s' if active > 1 else ''} active")
+        st.button("Reset filters", on_click=_reset, icon=":material/restart_alt:", width="stretch")
 
     if len(picked) != 2:
         st.info("Select an end date to apply the date range.")
