@@ -21,15 +21,33 @@ extensions.register_type(
 SCHEMA_FILE = Path(__file__).with_name("schema.sql")
 
 
+def _connect_kwargs(s: Settings) -> dict:
+    """Build psycopg2 kwargs for both local Docker and cloud Postgres (Neon/Supabase)."""
+    kwargs: dict = {"connect_timeout": 10}
+    # Avoid sending `-c search_path=public` because PgBouncer pooled URLs (e.g. Neon) reject it.
+    if s.db_schema and s.db_schema != "public":
+        kwargs["options"] = f"-c search_path={s.db_schema}"
+    if s.db_sslmode and "sslmode=" not in s.database_url:
+        kwargs["sslmode"] = s.db_sslmode
+    return kwargs
+
+
 @contextmanager
 def get_connection(settings: Settings | None = None):
     """Yield a connection; commit on success, roll back on any error."""
     s = settings or get_settings()
-    conn = psycopg2.connect(
-        host=s.db_host, port=s.db_port, dbname=s.db_name,
-        user=s.db_user, password=s.db_password, connect_timeout=5,
-        options=f"-c search_path={s.db_schema}",
-    )
+    kwargs = _connect_kwargs(s)
+    if s.database_url:
+        conn = psycopg2.connect(s.database_url, **kwargs)
+    else:
+        conn = psycopg2.connect(
+            host=s.db_host,
+            port=s.db_port,
+            dbname=s.db_name,
+            user=s.db_user,
+            password=s.db_password,
+            **kwargs,
+        )
     try:
         yield conn
         conn.commit()

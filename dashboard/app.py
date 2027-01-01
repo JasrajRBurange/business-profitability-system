@@ -1,4 +1,5 @@
 """Streamlit entry point: streamlit run dashboard/app.py"""
+import os
 import sys
 from pathlib import Path
 
@@ -9,6 +10,33 @@ for path in (HERE, HERE.parent / "src"):
 
 import psycopg2  # noqa: E402
 import streamlit as st  # noqa: E402
+
+
+def _load_cloud_secrets() -> None:
+    """Expose top-level Streamlit Cloud secrets as environment variables (no-op locally)."""
+    try:
+        secrets = st.secrets
+    except Exception:
+        return
+    for key in (
+        "DATABASE_URL",
+        "POSTGRES_HOST",
+        "POSTGRES_PORT",
+        "POSTGRES_DB",
+        "POSTGRES_USER",
+        "POSTGRES_PASSWORD",
+        "POSTGRES_SSLMODE",
+        "DB_SCHEMA",
+        "ALLOW_PUBLIC_ETL",
+    ):
+        try:
+            if key in secrets:
+                os.environ.setdefault(key, str(secrets[key]))
+        except Exception:
+            break
+
+
+_load_cloud_secrets()
 
 from bpcis.db.connection import init_db  # noqa: E402
 from bpcis.logging_config import get_logger  # noqa: E402
@@ -114,7 +142,7 @@ except psycopg2.OperationalError as exc:
     st.session_state.pop("db_ready", None)
     get_logger("bpcis.dashboard").error("Database unavailable: %s", exc)
     ui.header("Database Disconnected", "PostgreSQL could not be reached", eyebrow="Connection Error", badge="Offline")
-    st.error("Cannot reach PostgreSQL. Check that the database container is running, then refresh this page.")
+    st.error("Cannot reach PostgreSQL. Check your database connection settings or container status, then refresh.")
 except Exception:
     get_logger("bpcis.dashboard").exception("Dashboard error")
     st.error("Something went wrong while building this page. Details are in logs/pipeline.log.")

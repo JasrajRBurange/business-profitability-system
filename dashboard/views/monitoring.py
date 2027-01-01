@@ -10,6 +10,9 @@ from components import ui
 
 
 def _run_button() -> None:
+    if not get_settings().allow_public_etl:
+        st.info("Read-only demo mode: pipeline runs are disabled on this public deployment.", icon=":material/lock:")
+        return
     if st.button("Run ETL pipeline", type="primary", icon=":material/play_arrow:", width="stretch"):
         try:
             with st.spinner("Extracting, validating, and loading warehouse data…"):
